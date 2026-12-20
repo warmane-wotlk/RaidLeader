@@ -39,7 +39,7 @@ end
 function RLF_RaidWarning(msg)
   if UnitInRaid("player") == nil then
     msgChannel = "PARTY"
-  else 
+  else
     local rank = select(2, GetRaidRosterInfo(GetNumRaidMembers()))
 
     if rank == nil or rank ~= 0 then
@@ -55,7 +55,7 @@ function RLF_RaidWarning(msg)
 
   while true do
     local m, _ = string.find(msg, "\n", s)
-    
+
     if m == nil then
       SendChatMessage(string.sub(msg,s), msgChannel)
       break
@@ -63,7 +63,7 @@ function RLF_RaidWarning(msg)
       SendChatMessage(string.sub(msg,s,m-1), msgChannel)
     end
     s   = m + 1
-  end  
+  end
 end
 
 -- say raid warning message
@@ -114,17 +114,17 @@ local function find_mschange(message, pattern_table)
     -- If a raid was found then save it to our list of roles and continue.
     if result == 1 then
       found = true;
-      
+
       -- Remove the substring from the message
       message = string.gsub(message, pattern, '')
-      break  
+      break
     end
   end
-  
+
   if not found then
     return nil;
   end
-  
+
   return message;
 end
 
@@ -222,7 +222,7 @@ end
 
 function RLF_Button_Transparency_OnClick()
   RL_BUTTON_TRANSPARENCY:HookScript ("OnClick", function(self, button) if button == "RightButton" then RaidLeader_Frame:SetAlpha(1) end end)
-  RL_BUTTON_TRANSPARENCY:HookScript ("OnClick", function(self, button) if button == "LeftButton" then RaidLeader_Frame:SetAlpha(0.5) end end);  
+  RL_BUTTON_TRANSPARENCY:HookScript ("OnClick", function(self, button) if button == "LeftButton" then RaidLeader_Frame:SetAlpha(0.5) end end);
 end
 
 local toggle_hc_nm = 0
@@ -251,13 +251,13 @@ function RLF_Button_SetHC_NM_OnClick(id)
     RL_INFO(L["Not In Instance, so just toggle"])
     local raid_size= tonumber(string.sub(r.sub, 1, 2))
     if raid_size == 10 then
-      if toggle_hc_nm == 1 then 
+      if toggle_hc_nm == 1 then
         SetRaidDifficulty(enDiff.nm10)
       else
         SetRaidDifficulty(enDiff.hc10)
       end
     else
-      if toggle_hc_nm == 1 then 
+      if toggle_hc_nm == 1 then
         SetRaidDifficulty(enDiff.nm25)
       else
         SetRaidDifficulty(enDiff.hc25)
@@ -271,12 +271,12 @@ end
 function RLF_Button_Notify_MT_OT_OnClick(id)
   -- Get raid info
   RRI_UpdateRaidRosterInfo(true)
-  
+
   if RRI_AreTankersInRaid() < RLU_GetRequiredTanks() then
     RL_INFO(L["Please assign tanker with /mt /ma"])
     return
   end
-  
+
   local mt = RRI_GetTankerInfo("MT")
   local ot = RRI_GetTankerInfo("OT")
 
@@ -358,14 +358,14 @@ function RL_RaidZoneButton_OnClick(frame, arg1, arg2)
   -- can't hanle check mark at level 2
 	--UIDropDownMenu_SetSelectedID(RaidLeader_Zone_DropDownMenu, frame:GetID())
   UIDROPDOWNMENU_SHOW_TIME = 1
-  if RaidLeaderData.recruitInfo.zone ~= arg1 or RaidLeaderData.recruitInfo.sub ~= arg2 then    
+  if RaidLeaderData.recruitInfo.zone ~= arg1 or RaidLeaderData.recruitInfo.sub ~= arg2 then
     RL_Clear_MSChange_Info()
     RLF_Button_AutoFlood_OnClick("RL_BUTTON_FLOOD_OFF")
 
     RaidLeaderData.recruitInfo.zone   = arg1
     RaidLeaderData.recruitInfo.sub    = arg2
     RaidLeaderData.recruitInfo.zoneId = RLU_GetZoneId(arg1)
-  
+
     UIDropDownMenu_SetText(RaidLeader_Zone_DropDownMenu, arg1 .. arg2)
 
     RL_Zone_Reflesh_GUI()
@@ -378,7 +378,7 @@ function RLF_Button_SelectRaid_OnClick()
 end
 
 function RLF_Button_SelectRaid_Initialize(frame, level, menuList)
-  UIDropDownMenu_SetWidth(RaidLeader_Zone_DropDownMenu, 110)  
+  UIDropDownMenu_SetWidth(RaidLeader_Zone_DropDownMenu, 110)
   local raidZoneInfos = RLU_GetZoneInfos()
   if level == 1 then
     local info = UIDropDownMenu_CreateInfo()
@@ -411,7 +411,7 @@ function RLF_Button_SelectRaid_Initialize(frame, level, menuList)
       UIDropDownMenu_AddButton(info, 2)
     end
   end
-  
+
 end
 
 local function _GetRaidFindMessage()
@@ -429,7 +429,7 @@ local function _GetRaidFindMessage()
   elseif r.needTanker and r.needHealer then             reqRoles = "TANK/HEAL"
   elseif r.needTanker then                              reqRoles = "TANK"
   elseif r.needHealer then                              reqRoles = "HEAL"
-  elseif r.needDps then                                 reqRoles = "DPS"    
+  elseif r.needDps then                                 reqRoles = "DPS"
   end
 
   if raid_size <= 2 * curr_size then
@@ -456,7 +456,7 @@ local function _GetRaidFindMessage()
   local quest = ""
   if select(2, string.find(r.sub, "weekly")) ~= nil then     quest = weekly
   else                                                       quest = achieve  end
-  
+
   local msg = "LFM " .. r.zone .. r.sub .. " " .. quest .. " Need " .. r.gear .. " " .. reqRoles .. reqMembers .. " " .. resv
   return msg
 end
@@ -474,10 +474,10 @@ function RL_Callback_Update_MyFloodMsg(...)
     if bAutoFloodOn == false then
       local globalChannelNum = RL_GetGlobalChannelNumber()
       SlashCmdList["AUTOFLOODSETCHANNEL"](globalChannelNum)
-      SlashCmdList["AUTOFLOODSETRATE"](50)      
+      SlashCmdList["AUTOFLOODSETRATE"](61)
       SlashCmdList["AUTOFLOOD"]("on")
       RLF_ChangeButtonText(RL_BUTTON_FLOOD_ON, "ON")
-    end      
+    end
     bAutoFloodOn = true
   end
 end
@@ -532,9 +532,9 @@ end
 
 function RLF_Button_SelectGear_Initialize(frame, level, menuList)
   UIDropDownMenu_SetText(RaidLeader_Gear_DropDownMenu, RaidLeaderData.recruitInfo.gear)
-  UIDropDownMenu_SetWidth(RaidLeader_Gear_DropDownMenu, 60)  
+  UIDropDownMenu_SetWidth(RaidLeader_Gear_DropDownMenu, 60)
 
-  local raidGearInfos = { "4.0k+", "4.5k+", "4.7k+", "5.0k+", "5.3k+", "5.5k+", "5.6k+", "5.7k+", "5.8k+", "5.9k+", 
+  local raidGearInfos = { "4.0k+", "4.5k+", "4.7k+", "5.0k+", "5.3k+", "5.5k+", "5.6k+", "5.7k+", "5.8k+", "5.9k+",
                           "6.0k+", "6.1k+", "6.2k+", "6.3k+" }
   local info = UIDropDownMenu_CreateInfo()
   for i = 1, #raidGearInfos do
